@@ -1,15 +1,16 @@
 package es.daw.calculadora;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Calculadora {
 
     public static void main(String[] args) {
+        menu();
+    }
+    public static void menu() {
         Scanner teclado = new Scanner(System.in);
-        int opcion = 88;
-        double primero = 0;
-        double segundo = 0;
-        double resultado = 0;
+        int opcion;
 
         do {
             System.out.println();
@@ -32,101 +33,162 @@ public class Calculadora {
             System.out.println("14. Libras a kilogramos");
             System.out.println("0. Salir");
             System.out.print("Elige una opcion: ");
-            opcion = teclado.nextInt();
 
-            if (opcion == 1 || opcion == 2 || opcion == 3 || opcion == 4 || opcion == 5) {
-                System.out.print("Escribe el primer numero: ");
-                primero = teclado.nextDouble();
-                System.out.print("Escribe el segundo numero: ");
-                segundo = teclado.nextDouble();
-                resultado = calcular(opcion, primero, segundo);
-                System.out.println("El resultado final es: " + resultado);
-            } else if (opcion == 6 || opcion == 7 || opcion == 8 || opcion == 9
-                    || opcion == 10 || opcion == 11 || opcion == 12 || opcion == 13
-                    || opcion == 14) {
-                System.out.print("Escribe el valor: ");
-                primero = teclado.nextDouble();
-                segundo = 0;
-                resultado = calcular(opcion, primero, segundo);
+            try{
+                opcion = teclado.nextInt();
+                teclado.nextLine();
 
-                if (opcion == 6) {
-                    System.out.println("La raiz es: " + resultado);
-                }
-                if (opcion == 7) {
-                    System.out.println("El seno de " + primero + " grados es " + resultado);
-                }
-                if (opcion == 8) {
-                    System.out.println("El coseno de " + primero + " grados es " + resultado);
-                }
-                if (opcion == 9) {
-                    System.out.println(primero + " Celsius son " + resultado + " Fahrenheit");
-                }
-                if (opcion == 10) {
-                    System.out.println(primero + " Fahrenheit son " + resultado + " Celsius");
-                }
-                if (opcion == 11) {
-                    System.out.println(primero + " kilometros son " + resultado + " millas");
-                }
-                if (opcion == 12) {
-                    System.out.println(primero + " millas son " + resultado + " kilometros");
-                }
-                if (opcion == 13) {
-                    System.out.println(primero + " kilogramos son " + resultado + " libras");
-                }
-                if (opcion == 14) {
-                    System.out.println(primero + " libras son " + resultado + " kilogramos");
-                }
-            } else if (opcion == 0) {
-                System.out.println("Gracias por usar la calculadora");
-            } else {
-                System.out.println("Opcion no valida. Prueba otra vez.");
+                switch(opcion){
+                case 1 : 
+                double numsuma1 = leerNumero(teclado, "Introduce el primer numero: ");
+                double numsuma2 = leerNumero(teclado, "Introduce el segundo numero: ");
+                double resultadosuma = sumar(numsuma1, numsuma2);
+                System.out.println("El resultado de la suma es: " + resultadosuma);
+                break;
+                case 2 :
+                double numresta1 = leerNumero(teclado, "Introduce el primer numero: ");
+                double numresta2 = leerNumero(teclado, "Introduce el segundo numero: ");
+                double resultadoresta = restar(numresta1, numresta2);
+                System.out.println("El resultado de la resta es: " + resultadoresta);
+                break;
+                case 3 : 
+                double nummult1 = leerNumero(teclado, "Introduce el primer numero: ");
+                double nummult2 = leerNumero(teclado, "Introduce el segundo numero: ");
+                double resultadomult = multiplicar(nummult1, nummult2);
+                System.out.println("El resultado de la multiplicacion es: " + resultadomult);
+                break;
+                case 4 : 
+                double numdiv1 = leerNumero(teclado, "Introduce el primer numero: ");
+                double numdiv2 = leerNumero(teclado, "Introduce el segundo numero: ");
+                double resultadodiv = dividir(numdiv1, numdiv2);
+                System.out.println("El resultado de la division es: " + resultadodiv);
+                break;
+                case 5 : 
+                double numpot1 = leerNumero(teclado, "Introduce la base: ");
+                double numpot2 = leerNumero(teclado, "Introduce el exponente: ");
+                double resultadopot = potencia(numpot1, numpot2);
+                System.out.println("El resultado de la potencia es: " + resultadopot);
+                break;
+                case 6 : 
+                double numraiz1 = leerNumero(teclado, "Introduce el numero: ");
+                double resultadoraiz = raizCuadrada(numraiz1);
+                System.out.println("El resultado de la raíz cuadrada es: " + resultadoraiz);
+                break;
+                case 7 : 
+                double numseno1 = leerNumero(teclado, "Introduce el angulo en grados: ");
+                double resultadorseno = seno(numseno1);
+                System.out.println("El resultado del seno es: " + resultadorseno);
+                break;
+                case 8 : 
+                double numcoseno1 = leerNumero(teclado, "Introduce el angulo en grados: ");
+                double resultadocoseno = coseno(numcoseno1);
+                System.out.println("El resultado del coseno es: " + resultadocoseno);
+                break;
+                case 9 : 
+                double numcelsius1 = leerNumero(teclado, "Introduce la temperatura en Celsius: ");
+                double resultadocelsius = celsiusAFahrenheit(numcelsius1);
+                System.out.println("El resultado en Fahrenheit es: " + resultadocelsius);
+                break;
+                case 10 : 
+                double numfahrenheit1 = leerNumero(teclado, "Introduce la temperatura en Fahrenheit: ");
+                double resultadofahrenheit = fahrenheitACelsius(numfahrenheit1);
+                System.out.println("El resultado en Celsius es: " + resultadofahrenheit);
+                break;
+                case 11 : 
+                double numkilometros1 = leerNumero(teclado, "Introduce la distancia en kilometros: ");
+                double resultadokilometros = kilometrosAMillas(numkilometros1);
+                System.out.println("El resultado en millas es: " + resultadokilometros);
+                break;
+                case 12 : 
+                double nummillas1 = leerNumero(teclado, "Introduce la distancia en millas: ");
+                double resultadomillas = millasAKilometros(nummillas1);
+                System.out.println("El resultado en kilometros es: " + resultadomillas);
+                break;
+                case 13 : break;
+                case 14 : break;
+                case 0 : System.out.println("Saliendo de la calculadora..."); break;
+                default : System.out.println("Opcion no valida"); break;
             }
+            }catch(InputMismatchException e){
+                System.out.println("Error: Debes introducir un numero entero");
+                teclado.nextLine();
+                opcion = -1;
+            }
+
         } while (opcion != 0);
 
         teclado.close();
     }
 
-    public static double calcular(int opcion, double primero, double segundo) {
-        double r = -999;
-
-        if (opcion == 1) {
-            r = primero + segundo;
-        } else if (opcion == 2) {
-            r = primero - segundo;
-        } else if (opcion == 3) {
-            r = primero * segundo;
-        } else if (opcion == 4) {
-            if (segundo == 0) {
-                r = 0;
-            } else {
-                r = primero / segundo;
+    public static double leerNumero(Scanner teclado, String mensaje) {
+        double numero;
+        while (true) {
+            System.out.print(mensaje);
+            try {
+                numero = teclado.nextDouble();
+                teclado.nextLine();
+                return numero;
+            } catch (InputMismatchException e) {
+                System.out.println("Error: Debes introducir un número válido.");
+                teclado.nextLine();
             }
-        } else if (opcion == 5) {
-            r = Math.pow(primero, segundo);
-        } else if (opcion == 6) {
-            if (primero < 0) {
-                r = Math.sqrt(primero * -1);
-            } else {
-                r = Math.sqrt(primero);
-            }
-        } else if (opcion == 7) {
-            r = Math.sin(primero);
-        } else if (opcion == 8) {
-            r = Math.cos(primero * 3.14 / 180);
-        } else if (opcion == 9) {
-            r = primero * 1.8 + 32;
-        } else if (opcion == 10) {
-            r = primero - 32 / 1.8;
-        } else if (opcion == 11) {
-            r = primero * 0.62;
-        } else if (opcion == 12) {
-            r = primero * 1.6;
-        } else if (opcion == 13) {
-            r = primero * 2.2;
-        } else if (opcion == 14) {
-            r = primero / 2.2;
         }
-
-        return r;
+       
     }
+    public static double sumar(double a, double b) {
+        return a + b;
+    }
+    public static double restar(double a, double b) {
+        return a - b;
+    }
+    public static double multiplicar(double a, double b) {
+        return a * b;
+    }
+    public static double dividir(double a, double b) {
+
+        if(b == 0) {
+            System.out.println("Error: No se puede dividir entre cero.");
+            return Double.NaN; // Devuelve NaN para indicar un error
+        }else{
+            return a / b;
+        }
+    }
+    public static double potencia(double base, double exponente) {
+        return Math.pow(base, exponente);
+    }
+    public static double raizCuadrada(double numero) {
+        if (numero < 0) {
+            System.out.println("Error: No se puede calcular la raíz cuadrada de un número negativo.");
+            return Double.NaN; // Devuelve NaN para indicar un error
+        } else {
+            return Math.sqrt(numero);
+        }
+    }
+    public static double seno(double grados) {
+        double radianes = Math.toRadians(grados);
+        return Math.sin(radianes);
+    }
+    public static double coseno(double grados) {
+        double radianes = Math.toRadians(grados);
+        return Math.cos(radianes);
+    }
+    public static double celsiusAFahrenheit(double celsius) {
+        return (celsius * 9/5) + 32;
+    }
+    public static double fahrenheitACelsius(double fahrenheit) {
+        return (fahrenheit - 32) * 5/9;
+    }
+    public static double kilometrosAMillas(double kilometros) {
+        return kilometros * 0.621371;
+    }
+    public static double millasAKilometros(double millas) {
+        return millas / 0.621371;
+    }
+    public static double kilogramosALibras(double kilogramos) {
+        return kilogramos * 2.20462;
+    }
+    public static double librasAKilogramos(double libras) {
+        return libras / 2.20462;
+    }
+
 }
