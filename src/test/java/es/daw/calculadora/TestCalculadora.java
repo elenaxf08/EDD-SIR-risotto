@@ -1,6 +1,7 @@
 package es.daw.calculadora;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Test;
 
@@ -128,4 +129,10 @@ public void testPotenciaUno() {
 public void testPotenciaNegativa() {
     double resultado = Calculadora.potencia(2, -2);
     assertEquals(0.25, resultado, 0.0001, "2 elevado a la potencia de -2 debe ser 0.25");
-}}
+}
+@Test 
+public void testConstructor() {
+    Calculadora calc = new Calculadora();
+    assertNotNull(calc, "El constructor de la clase Calculadora debe crear una instancia no nula");
+}
+}
