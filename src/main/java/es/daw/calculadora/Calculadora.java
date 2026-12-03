@@ -22,17 +22,17 @@ public class Calculadora {
             System.out.println("3. Multiplicar");
             System.out.println("4. Dividir");
             System.out.println("5. Potencia");
-            System.out.println("6. Raiz cuadrada");
+            System.out.println("6. Raíz cuadrada");
             System.out.println("7. Seno (grados)");
             System.out.println("8. Coseno (grados)");
             System.out.println("9. Celsius a Fahrenheit");
             System.out.println("10. Fahrenheit a Celsius");
-            System.out.println("11. Kilometros a millas");
-            System.out.println("12. Millas a kilometros");
+            System.out.println("11. Kilómetros a millas");
+            System.out.println("12. Millas a kilómetros");
             System.out.println("13. Kilogramos a libras");
             System.out.println("14. Libras a kilogramos");
             System.out.println("0. Salir");
-            System.out.print("Elige una opcion: ");
+            System.out.print("Elige una opción: ");
 
             try{
                 opcion = teclado.nextInt();
@@ -40,28 +40,28 @@ public class Calculadora {
 
                 switch(opcion){
                 case 1 : 
-                double numsuma1 = leerNumero(teclado, "Introduce el primer numero: ");
-                double numsuma2 = leerNumero(teclado, "Introduce el segundo numero: ");
+                double numsuma1 = leerNumero(teclado, "Introduce el primer número: ");
+                double numsuma2 = leerNumero(teclado, "Introduce el segundo número: ");
                 double resultadosuma = sumar(numsuma1, numsuma2);
                 System.out.println("El resultado de la suma es: " + resultadosuma);
                 break;
                 case 2 :
-                double numresta1 = leerNumero(teclado, "Introduce el primer numero: ");
-                double numresta2 = leerNumero(teclado, "Introduce el segundo numero: ");
+                double numresta1 = leerNumero(teclado, "Introduce el primer número: ");
+                double numresta2 = leerNumero(teclado, "Introduce el segundo número: ");
                 double resultadoresta = restar(numresta1, numresta2);
                 System.out.println("El resultado de la resta es: " + resultadoresta);
                 break;
                 case 3 : 
-                double nummult1 = leerNumero(teclado, "Introduce el primer numero: ");
-                double nummult2 = leerNumero(teclado, "Introduce el segundo numero: ");
+                double nummult1 = leerNumero(teclado, "Introduce el primer número: ");
+                double nummult2 = leerNumero(teclado, "Introduce el segundo número: ");
                 double resultadomult = multiplicar(nummult1, nummult2);
-                System.out.println("El resultado de la multiplicacion es: " + resultadomult);
+                System.out.println("El resultado de la multiplicación es: " + resultadomult);
                 break;
                 case 4 : 
-                double numdiv1 = leerNumero(teclado, "Introduce el primer numero: ");
-                double numdiv2 = leerNumero(teclado, "Introduce el segundo numero: ");
+                double numdiv1 = leerNumero(teclado, "Introduce el primer número: ");
+                double numdiv2 = leerNumero(teclado, "Introduce el segundo número: ");
                 double resultadodiv = dividir(numdiv1, numdiv2);
-                System.out.println("El resultado de la division es: " + resultadodiv);
+                System.out.println("El resultado de la división es: " + resultadodiv);
                 break;
                 case 5 : 
                 double numpot1 = leerNumero(teclado, "Introduce la base: ");
@@ -70,17 +70,17 @@ public class Calculadora {
                 System.out.println("El resultado de la potencia es: " + resultadopot);
                 break;
                 case 6 : 
-                double numraiz1 = leerNumero(teclado, "Introduce el numero: ");
+                double numraiz1 = leerNumero(teclado, "Introduce el número: ");
                 double resultadoraiz = raizCuadrada(numraiz1);
                 System.out.println("El resultado de la raíz cuadrada es: " + resultadoraiz);
                 break;
                 case 7 : 
-                double numseno1 = leerNumero(teclado, "Introduce el angulo en grados: ");
+                double numseno1 = leerNumero(teclado, "Introduce el ángulo en grados: ");
                 double resultadorseno = seno(numseno1);
                 System.out.println("El resultado del seno es: " + resultadorseno);
                 break;
                 case 8 : 
-                double numcoseno1 = leerNumero(teclado, "Introduce el angulo en grados: ");
+                double numcoseno1 = leerNumero(teclado, "Introduce el ángulo en grados: ");
                 double resultadocoseno = coseno(numcoseno1);
                 System.out.println("El resultado del coseno es: " + resultadocoseno);
                 break;
@@ -95,14 +95,14 @@ public class Calculadora {
                 System.out.println("El resultado en Celsius es: " + resultadofahrenheit);
                 break;
                 case 11 : 
-                double numkilometros1 = leerNumero(teclado, "Introduce la distancia en kilometros: ");
+                double numkilometros1 = leerNumero(teclado, "Introduce la distancia en kilómetros: ");
                 double resultadokilometros = kilometrosAMillas(numkilometros1);
                 System.out.println("El resultado en millas es: " + resultadokilometros);
                 break;
                 case 12 : 
                 double nummillas1 = leerNumero(teclado, "Introduce la distancia en millas: ");
                 double resultadomillas = millasAKilometros(nummillas1);
-                System.out.println("El resultado en kilometros es: " + resultadomillas);
+                System.out.println("El resultado en kilómetros es: " + resultadomillas);
                 break;
                 case 13 : 
                 double numkilogramos1 = leerNumero(teclado, "Introduce el peso en kilogramos: ");
@@ -115,10 +115,10 @@ public class Calculadora {
                 System.out.println("El resultado en kilogramos es: " + resultadolibras);
                 break;
                 case 0 : System.out.println("Saliendo de la calculadora..."); break;
-                default : System.out.println("Opcion no valida"); break;
+                default : System.out.println("Opción no válida"); break;
             }
             }catch(InputMismatchException e){
-                System.out.println("Error: Debes introducir un numero entero");
+                System.out.println("Error: Debes introducir un número entero");
                 teclado.nextLine();
                 opcion = -1;
             }
@@ -141,7 +141,7 @@ public class Calculadora {
                 teclado.nextLine();
             }
         }
-       
+
     }
     public static double sumar(double a, double b) {
         return a + b;
