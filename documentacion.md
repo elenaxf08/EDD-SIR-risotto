@@ -105,11 +105,10 @@ mvn -version
 git --version
 ```
 
+![Git version](imgs/06-git-version.jpg)
+
+
 Versiones instaladas: OpenJDK 21.0.13 y Maven 3.9.12. El proyecto compila para Java 17, compatible con el JDK 21.
-
-Uso del disco tras la instalación (`df -hT`): la partición del sistema `/dev/sda2` es **ext4**, de 40 GB, con un 21 % ocupado.
-
-![Paquetes instalados y uso de disco](imgs/05-herramientas-y-df.jpg)
 
 ## 7. Instantáneas
 
@@ -123,7 +122,7 @@ Uso del disco tras la instalación (`df -hT`): la partición del sistema `/dev/s
 
 Las instantáneas se guardan dentro de la carpeta de la máquina. Como copia externa se exporta la máquina a `.ova` (**Archivo → Exportar servicio virtualizado**).
 
-![Instantáneas y discos](imgs/06-instantaneas-y-discos.jpg)
+![Instantáneas y discos](imgs/07-instantaneas-y-discos.jpg)
 
 ## 8. Disco adicional y particiones
 
@@ -189,16 +188,11 @@ Las instantáneas se guardan dentro de la carpeta de la máquina. Como copia ext
 |---|---|
 | `main` | Versión estable. |
 | `develop` | Integración del trabajo terminado. |
-| `features/refactor` | Depuración y refactorización de la calculadora. |
-| `Readme` | Documentación. |
+| `features` | Depuración y refactorización de la calculadora. |
+| `readme` | Documentación. |
 
 Flujo de trabajo: cada tarea se desarrolla en su rama y se integra en `develop` mediante un **pull request**. Cuando `develop` está estable, se integra en `main`.
 
-| Commit / PR | Rama | Descripción |
-|---|---|---|
-| `c5f08c4` | `features/refactor` | Subida de archivos compilados (`target/`). |
-| `a9d9ce9` | `features/refactor` | Depuración del código. |
-| PR #1 | `features/refactor` → `develop` | Integración de la depuración. |
 
 **Nota:** la carpeta `target/` la genera Maven y no debe estar en el repositorio. Provoca errores al cambiar de rama (*"untracked working tree files would be overwritten by checkout"*). Se debe añadir `target/` al `.gitignore` y eliminarla del repositorio con `git rm -r --cached target`.
 
