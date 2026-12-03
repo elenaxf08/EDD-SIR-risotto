@@ -226,8 +226,6 @@ Flujo de trabajo: cada tarea se desarrolla en su rama y se integra en `develop` 
 
 ## 12. Pruebas
 
-> Apartado pendiente de completar.
-
 Las pruebas unitarias usan **JUnit 5** (incluido en el `pom.xml`) y se ubican en `src/test/java/es/daw/calculadora/CalculadoraTest.java`.
 
 ```bash
@@ -267,3 +265,10 @@ Los decimales se comparan con margen (`assertEquals(0.5, Calculadora.seno(30), 1
 | CM-03 | Opción `13`, valor `1` | 2.20462 libras | ✅ |
 | CM-04 | Opción `0` | El programa termina | ✅ |
 ---
+
+## 13. Incidencias
+
+| # | Incidencia | Causa | Solución |
+|---|---|---|---|
+| 1 | Pull request en repositorio base erróneo ya que se realizó en el del profesor y no en nuestro fork. | Distracción. | Eliminación pull request inicial, cambiar de repositorio base al nuestro y volver a realizarlo. |
+| 2 | Error al querer entrar en una rama en concreto y al hacer pull | Duplicación de nombre de ramas aunque la primera letra sea mayúscula o minúscula. | Creación de una rama local que apunta a una de las ramas duplicadas. |
