@@ -104,8 +104,13 @@ public class Calculadora {
                 double resultadomillas = millasAKilometros(nummillas1);
                 System.out.println("El resultado en kilometros es: " + resultadomillas);
                 break;
-                case 13 : break;
-                case 14 : break;
+                case 13 : 
+                double numkilogramos1 = leerNumero(teclado, "Introduce el peso en kilogramos: ");
+                double resultadokilogramos = kilogramosALibras(numkilogramos1);
+                System.out.println("El resultado en libras es: " + resultadokilogramos);
+                break;
+                case 14 : 
+                break;
                 case 0 : System.out.println("Saliendo de la calculadora..."); break;
                 default : System.out.println("Opcion no valida"); break;
             }
