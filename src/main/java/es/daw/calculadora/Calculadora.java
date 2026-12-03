@@ -110,6 +110,9 @@ public class Calculadora {
                 System.out.println("El resultado en libras es: " + resultadokilogramos);
                 break;
                 case 14 : 
+                double numlibras1 = leerNumero(teclado, "Introduce el peso en libras: ");
+                double resultadolibras = librasAKilogramos(numlibras1);
+                System.out.println("El resultado en kilogramos es: " + resultadolibras);
                 break;
                 case 0 : System.out.println("Saliendo de la calculadora..."); break;
                 default : System.out.println("Opcion no valida"); break;
