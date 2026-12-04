@@ -280,3 +280,11 @@ Los decimales se comparan con margen (`assertEquals(0.5, Calculadora.seno(30), 1
 
 | 2 | PRIMEROS TEST DEL CODIGO | IMG EN VM |
 ![Test de constructor](imgs/Primeros%20test%20desde%20la%20maquina%20virtual.jpg)
+
+## JAVADOC
+
+Codigo de generación de documentación del programa
+
+```bash
+javadoc -d docs -encoding UTF-8 -charset UTF-8 -docencoding UTF-8 src\*.java
+```
