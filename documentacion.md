@@ -272,3 +272,11 @@ Los decimales se comparan con margen (`assertEquals(0.5, Calculadora.seno(30), 1
 |---|---|---|---|
 | 1 | Pull request en repositorio base erróneo ya que se realizó en el del profesor y no en nuestro fork. | Distracción. | Eliminación pull request inicial, cambiar de repositorio base al nuestro y volver a realizarlo. |
 | 2 | Error al querer entrar en una rama en concreto y al hacer pull | Duplicación de nombre de ramas aunque la primera letra sea mayúscula o minúscula. | Creación de una rama local que apunta a una de las ramas duplicadas. |
+
+## 14. Imagenes dentro de VM
+
+| 1 | TEST DEL CONSTRUCTOR EN VM | IMG EN VM |
+![Test de constructor](imgs/Test%20constructor.jpg)
+
+| 2 | PRIMEROS TEST DEL CODIGO | IMG EN VM |
+![Test de constructor](imgs/Primeros%20test%20desde%20la%20maquina%20virtual.jpg)
