@@ -8,6 +8,7 @@ public class Calculadora {
     public static void main(String[] args) {
         menu();
     }
+
     public static void menu() {
         Scanner teclado = new Scanner(System.in);
         int opcion;
@@ -128,6 +129,13 @@ public class Calculadora {
         teclado.close();
     }
 
+    /**
+     * Lee un número decimal del usuario.
+     *
+     * @param teclado El objeto Scanner para leer la entrada del usuario.
+     * @param mensaje El mensaje a mostrar al usuario.
+     * @return El número decimal introducido por el usuario.
+     */
     public static double leerNumero(Scanner teclado, String mensaje) {
         double numero;
         while (true) {
@@ -143,15 +151,39 @@ public class Calculadora {
         }
 
     }
+    /**
+     * Recoge dos números y devuelve la suma.
+     * @param a Valor decimal 1 para la suma.
+     * @param b Valor decimal 2 para la suma.
+     * @return  El número decimal resultante de la suma de los 2 valores recibidos.
+     */
     public static double sumar(double a, double b) {
         return a + b;
     }
+    /**
+     * Recoge dos números y devuelve la resta.
+     * @param a Valor decimal 1 para la resta.
+     * @param b Valor decimal 2 para la resta.
+     * @return El número decimal resultante de la resta de los 2 valores recibidos.
+     */
     public static double restar(double a, double b) {
         return a - b;
     }
+    /**
+     * Recoge dos números y devuelve la multiplicación.
+     * @param a Valor decimal 1 para la multiplicación.
+     * @param b Valor decimal 2 para la multiplicación.
+     * @return El número decimal resultante de la multiplicación de los 2 valores recibidos.
+     */
     public static double multiplicar(double a, double b) {
         return a * b;
     }
+    /**
+     * Recoge dos números y devuelve la division.
+     * @param a valor decimal 1 para la division.
+     * @param b valor decimal 2 para la division.
+     * @return El número decimal resultante de la division de los 2 valores.
+     */
     public static double dividir(double a, double b) {
 
         if(b == 0) {
@@ -161,9 +193,20 @@ public class Calculadora {
             return a / b;
         }
     }
+    /**
+     * Recoge la base y el exponente y calcula la potencia.
+     * @param base Valor decimal de base para la potencia.
+     * @param exponente Valor decimal de exponente para la potencia.
+     * @return Devuelve la base elevada a la potencia.
+     */
     public static double potencia(double base, double exponente) {
         return Math.pow(base, exponente);
     }
+    /**
+     * Recoge un número y calcula su raiz cuadrada.
+     * @param numero Valor decimal para calcular la raiz.
+     * @return Devuelve la raiz cuadrada del número.
+     */
     public static double raizCuadrada(double numero) {
         if (numero < 0) {
             System.out.println("Error: No se puede calcular la raíz cuadrada de un número negativo.");
@@ -172,29 +215,71 @@ public class Calculadora {
             return Math.sqrt(numero);
         }
     }
+    /**
+     * Recoge un grado y calcula su seno.
+     * @param grados Valor decimal para calcular el seno.
+     * @return Devuelve el seno de los grados.
+     */
     public static double seno(double grados) {
         double radianes = Math.toRadians(grados);
         return Math.sin(radianes);
     }
+
+    /**
+     * Recoge un grado y calcula su coseno.
+     * @param grados Valor decimal para calcular el coseno.
+     * @return Devuelve el coseno de los grados.
+     */
     public static double coseno(double grados) {
         double radianes = Math.toRadians(grados);
         return Math.cos(radianes);
     }
+
+    /**
+     * Recoge un valor en celsius y lo calcula en fahrenheit.
+     * @param celsius Valor decimal para calcular en fahrenheit.
+     * @return Devuelve los grados fahrenheit de los grados celsius.
+     */
     public static double celsiusAFahrenheit(double celsius) {
         return (celsius * 9/5) + 32;
     }
+    /**
+     * Recoge un valor en fahrenheit y lo calcula en celsius.
+     * @param fahrenheit Valor decimal para calcular en celsius.
+     * @return Devuelve los grados celsius de los grados fahrenheit.
+     */
     public static double fahrenheitACelsius(double fahrenheit) {
         return (fahrenheit - 32) * 5/9;
     }
+    /**
+     * Recoge un valor en kilometros y lo calcula en millas.
+     * @param kilometros Valor decimal para calcular en millas.
+     * @return Devuelve las millas de los kilometros.
+     */
     public static double kilometrosAMillas(double kilometros) {
         return kilometros * 0.621371;
     }
+    /**
+     * Recoge un valor en millas y lo calcula en kilometros.
+     * @param millas Valor decimal para calcular en kilometros.
+     * @return Devuelve los kilometros de las millas.
+     */
     public static double millasAKilometros(double millas) {
         return millas / 0.621371;
     }
+    /**
+     * Recoge un valor en kilogramos y lo calcula en libras.
+     * @param kilogramos Valor decimal para calcular en libras.
+     * @return Devuelve los kilogramos de las libras.
+     */
     public static double kilogramosALibras(double kilogramos) {
         return kilogramos * 2.20462;
     }
+    /**
+     * Recoge un valor en libras y lo calcula en kilogramos.
+     * @param libras Valor decimal para calcular en kilogramos.
+     * @return Devuelve las libras de los kilogramos.
+     */
     public static double librasAKilogramos(double libras) {
         return libras / 2.20462;
     }
